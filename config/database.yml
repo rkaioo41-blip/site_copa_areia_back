@@ -1,0 +1,28 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+# Servidor, porta, usuário e senha do PostgreSQL vêm do arquivo .env (veja .env.exemplo).
+# No Windows são obrigatórios; no Linux/Mac podem ficar vazios.
+# O ".to_json" coloca o valor entre aspas, então senhas só com números
+# (ou com símbolos) são lidas sempre como texto.
+development:
+  <<: *default
+  database: copa_areia_development
+  host: <%= ENV["DB_HOST"].to_s.to_json %>
+  port: <%= ENV.fetch("DB_PORTA", 5432) %>
+  username: <%= ENV["DB_USUARIO"].to_s.to_json %>
+  password: <%= ENV["DB_SENHA"].to_s.to_json %>
+
+test:
+  <<: *default
+  database: copa_areia_test
+  host: <%= ENV["DB_HOST"].to_s.to_json %>
+  port: <%= ENV.fetch("DB_PORTA", 5432) %>
+  username: <%= ENV["DB_USUARIO"].to_s.to_json %>
+  password: <%= ENV["DB_SENHA"].to_s.to_json %>
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>

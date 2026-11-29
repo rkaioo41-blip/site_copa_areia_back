@@ -1,0 +1,72 @@
+pt-BR:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "não pode ficar em branco"
+      present: "deve ficar em branco"
+      empty: "não pode ficar vazio"
+      taken: "já está em uso"
+      invalid: "não é válido"
+      required: "é obrigatório"
+      inclusion: "não está incluído na lista"
+      exclusion: "não está disponível"
+      accepted: "deve ser aceito"
+      not_a_number: "não é um número"
+      not_an_integer: "deve ser um número inteiro"
+      greater_than: "deve ser maior que %{count}"
+      greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
+      less_than: "deve ser menor que %{count}"
+      less_than_or_equal_to: "deve ser menor ou igual a %{count}"
+      other_than: "deve ser diferente de %{count}"
+      too_short:
+        one: "é muito curto (mínimo: 1 caractere)"
+        other: "é muito curto (mínimo: %{count} caracteres)"
+      too_long:
+        one: "é muito longo (máximo: 1 caractere)"
+        other: "é muito longo (máximo: %{count} caracteres)"
+      wrong_length:
+        one: "deve ter 1 caractere"
+        other: "deve ter %{count} caracteres"
+      model_invalid: "A validação falhou: %{errors}"
+      record_invalid: "A validação falhou: %{errors}"
+  activerecord:
+    errors:
+      messages:
+        required: "é obrigatório"
+        record_invalid: "A validação falhou: %{errors}"
+    models:
+      equipe: Equipe
+      atleta: Atleta
+      gasto: Gasto
+      lote: Lote
+      administrador: Administrador
+    attributes:
+      equipe:
+        nome_equipe: Nome da equipe
+        categoria: Categoria
+        whatsapp: WhatsApp
+        forma_pagamento: Forma de pagamento
+        valor_total: Valor total
+        codigo_pedido: Código do pedido
+        lote: Lote
+      atleta:
+        nome: Nome
+        idade: Idade
+        altura_cm: Altura
+        peso_kg: Peso
+        problema_respiratorio: Problema respiratório
+        contato_emergencia: Contato de emergência
+        numero: Número do atleta
+      gasto:
+        descricao: Descrição
+        valor: Valor
+      lote:
+        numero: Número
+        rotulo: Rótulo
+        periodo: Período
+        preco_por_atleta: Preço por atleta
+        fim_em: Data final
+      administrador:
+        nome: Nome
+        email: E-mail
+        password: Senha
