@@ -24,6 +24,10 @@ class Rack::Attack
     ip_do(req) if req.get? && req.path.start_with?("/api/v1/inscricoes/")
   end
 
+  throttle("inscritos/ip", limit: 60, period: 60) do |req|
+    ip_do(req) if req.get? && req.path == "/api/v1/inscritos"
+  end
+
   self.throttled_responder = lambda do |req|
     tempo = (req.env["rack.attack.match_data"] || {})[:period].to_i
     corpo = { erro: "Muitas tentativas. Aguarde um pouco e tente de novo.", codigo: "muitas_requisicoes" }.to_json

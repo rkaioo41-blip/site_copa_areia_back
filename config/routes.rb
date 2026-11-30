@@ -7,6 +7,7 @@ Rails.application.routes.draw do
       # ---------- Público (atletas) ----------
       get "lote_atual", to: "lotes#atual"
       resources :inscricoes, only: %i[create show], param: :protocolo
+      get "inscritos", to: "inscritos#index" # lista pública (só nome da equipe e categoria)
 
       # ---------- Login da organização ----------
       resource :sessao, only: %i[create destroy], controller: "sessoes"
