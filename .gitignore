@@ -4,3 +4,7 @@
 !/tmp/.keep
 .env
 /db/*.sqlite3
+
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+
